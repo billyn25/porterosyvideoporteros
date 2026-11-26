@@ -1,4 +1,4 @@
-import {escapeHtml as e,jsonScript,townPath,provincePath,servicePath,guidePath,phoneDigits,esNumber,slugify} from './utils.mjs';
+import {escapeHtml as e,jsonScript,townPath,provincePath,servicePath,guidePath,phoneDigits,esNumber,slugify,distanceKm} from './utils.mjs';
 import {contactForProvince,phoneLabel} from './contact.mjs';
 import {featuredTownsForProvince,VISIBLE_FEATURED_TOWNS} from './featured-towns.mjs';
 import {localReferences} from './local-geography.mjs';
@@ -24,25 +24,40 @@ export function breadcrumbs(items){
   if(!items?.length)return '';
   return `<nav class="container breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a>${items.map((item,i)=>`<span class="sep" aria-hidden="true">/</span>${item.href&&i<items.length-1?`<a href="${e(item.href)}">${e(item.label)}</a>`:`<span aria-current="page">${e(item.label)}</span>`}`).join('')}</nav>`;
 }
+function contactDialog(areas){
+  return `<dialog class="contact-dialog" id="contacto-tecnico" aria-labelledby="contacto-tecnico-titulo" aria-describedby="contacto-tecnico-ayuda">
+    <form method="dialog"><button class="contact-dialog-close" aria-label="Cerrar contacto" autofocus>×</button></form>
+    <h2 id="contacto-tecnico-titulo">Contactar con el técnico</h2>
+    <p class="contact-dialog-note" id="contacto-tecnico-ayuda"><strong>Preferimos que nos escribas por WhatsApp.</strong> Déjanos tu municipio y una breve descripción de la avería o instalación. Te responderemos lo antes posible.</p>
+    <div class="contact-dialog-zones">${areas.map(area=>`<section class="contact-dialog-zone">
+      <h3>${e(area.label)}</h3>
+      <div class="contact-dialog-actions">
+        ${whatsappButton(area.whatsapp,'WhatsApp')}
+        ${phoneLink(area.phone,'contact-dialog-phone')}
+      </div>
+    </section>`).join('')}</div>
+  </dialog>`;
+}
 export function footer(ctx,page={}){
   const {config,services,provinces}=ctx;
-  const contact=contactForProvince(config,page.provinceSlug) || config;
-  const primaryArea=(config.contactAreas || []).find(area=>phoneDigits(area.phone)===phoneDigits(contact.phone));
+  const assignedArea=contactForProvince(config,page.provinceSlug);
+  const contact=assignedArea || config;
+  const primaryArea=assignedArea || (config.contactAreas || []).find(area=>phoneDigits(area.phone)===phoneDigits(contact.phone));
   const otherAreas=(config.contactAreas || []).filter(area=>area!==primaryArea);
   const coverageGroups=(config.contactAreas || []).slice().sort((a,b)=>a.id==='norte'?-1:b.id==='norte'?1:0);
   return `<footer class="site-footer" id="pie"><div class="container">
     <div class="footer-heading"><div>${eyebrow('Tu entrada, en buenas manos')}<h2>Estamos al otro lado<br><em>de tu puerta.</em></h2></div><div class="footer-hours"><span>24<span>h</span></span><p>Atención de urgencias<small>Porteros y videoporteros</small></p></div></div>
     <div class="footer-main">
       <div class="footer-contact-block"><a class="brand footer-brand" href="/" aria-label="Porteros y Videoporteros, inicio">${brandLogo()}</a><p class="footer-intro-copy">Una avería, un cambio de telefonillo o la renovación de toda tu comunidad. Cuéntanos qué necesitas.</p>
-        <div class="footer-primary-contact" data-footer-primary="${phoneDigits(contact.phone)}"><p class="footer-area-label">${e(primaryArea?.label || 'Contacto general')}</p><a class="footer-phone" href="tel:+${phoneDigits(contact.phone)}" aria-label="Llamar al ${e(phoneLabel(contact.phone))}">${e(phoneLabel(contact.phone))}${icon('diagonal')}</a><div class="footer-contact-actions">${whatsappButton(contact.whatsapp,'Escribir por WhatsApp')}${textLink('Preparar una consulta','#consulta')}</div></div>
+        <div class="footer-primary-contact" data-footer-primary="${phoneDigits(contact.phone)}"><p class="footer-area-label">${e(primaryArea?.label || 'Contacto general')}</p><a class="footer-phone" href="tel:+${phoneDigits(contact.phone)}" aria-label="Llamar al ${e(phoneLabel(contact.phone))}">${e(phoneLabel(contact.phone))}${icon('diagonal')}</a><div class="footer-contact-actions">${whatsappButton(contact.whatsapp,'Escribir por WhatsApp')}${textLink('Preparar una consulta','#consulta')}</div><a class="text-link footer-dialog-link" href="#consulta" data-contact-dialog-open>Ver teléfonos por zona${icon()}</a></div>
         ${otherAreas.map(area=>`<div class="footer-secondary-contact"><div><p>${e(area.label)}</p><a href="tel:+${phoneDigits(area.phone)}" aria-label="Llamar al ${e(phoneLabel(area.phone))}">${e(phoneLabel(area.phone))}</a></div><a class="footer-whatsapp-secondary" href="https://wa.me/${phoneDigits(area.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp para ${e(area.label)}">${icon('whatsapp','whatsapp-icon')}<span>WhatsApp</span></a></div>`).join('')}
       </div>
       <figure class="footer-map"><figcaption><p class="eyebrow">Norte y centro de España</p><h3>19 provincias.<br>Encuentra tu municipio.</h3></figcaption><a class="footer-map-image" href="/zonas/" aria-label="Consultar todas las provincias y municipios de servicio"><img src="/assets/coverage-spain.svg" alt="Silueta de España con las 19 provincias de servicio resaltadas: zona norte y Castilla y León en salvia; Madrid, Guadalajara y Toledo en cobre." width="600" height="440" loading="lazy" decoding="async"></a><div class="map-legend"><span><i class="map-key map-key--north" aria-hidden="true"></i>Norte y Castilla y León</span><span><i class="map-key map-key--central" aria-hidden="true"></i>Madrid, Guadalajara y Toledo</span></div><p class="map-credit">Mapa derivado del IGN · <a href="/fuentes/#mapa-cobertura">CC BY 4.0 · Créditos</a></p></figure>
     </div>
     <div class="footer-coverage">${coverageGroups.map(area=>`<div class="footer-coverage-group footer-coverage-group--${e(area.id)}"><p>${e(area.label)}</p><nav aria-label="Provincias de ${e(area.label)}">${provinces.filter(province=>area.provinceSlugs.includes(province.slug)).map(province=>`<a href="${provincePath(province)}"${province.slug===page.provinceSlug?' aria-current="page"':''}>${e(province.name)}</a>`).join('')}</nav></div>`).join('')}</div>
-    <div class="footer-links-row"><div><p class="footer-title">Soluciones para tu acceso</p><div class="footer-service-links">${services.filter(service=>['instalacion','reparacion','comunidades','wifi'].includes(service.id)).map(service=>`<a href="${servicePath(service)}">${e(service.shortTitle)}</a>`).join('')}</div></div><div class="footer-utility-links"><a href="/marcas/">Marcas y equipos</a><a href="/averias/">Buscar una avería</a><a href="/guias/">Guías útiles</a></div></div>
+    <div class="footer-links-row"><div><p class="footer-title">Soluciones para tu acceso</p><div class="footer-service-links">${services.filter(service=>['instalacion','reparacion','comunidades','wifi'].includes(service.id)).map(service=>`<a href="${servicePath(service)}">${e(service.shortTitle)}</a>`).join('')}</div></div><div class="footer-utility-links"><a href="/marcas/">Marcas y equipos</a><a href="/averias/">Buscar una avería</a><a href="/trabajos/">Trabajos realizados</a><a href="/guias/">Guías útiles</a></div></div>
     <div class="footer-bottom"><span>© ${ctx.year} ${e(config.legalName)} · ${e(config.name)}</span><div class="footer-bottom-links"><a href="/privacidad/">Privacidad</a><a href="/aviso-legal/">Información del sitio</a><a href="/fuentes/">Fuentes</a><a class="back-top" href="#arriba">Volver arriba ${icon('up')}</a></div></div>
-  </div></footer><div class="mobile-cta">${phoneLink(contact.phone,'button button--outline',true)}${whatsappButton(contact.whatsapp,'WhatsApp','',true)}</div>`;
+  </div></footer><div class="mobile-cta"><a class="button mobile-contact-button" href="#consulta" data-contact-dialog-open>${icon('phone')} Contacto ${icon()}</a></div>${contactDialog([primaryArea,...otherAreas].filter(Boolean))}`;
 }
 export function brandStrip(ctx){return `<div class="brand-strip"><div class="container brand-strip-inner"><span class="label">Equipos para cada instalación</span><div class="brand-wordmarks">${ctx.brands.map(b=>`<a href="/marcas/${b.id}/">${e(b.name)}</a>`).join('')}</div></div></div>`;}
 export function heroImage(ctx,{product=false,brand=null,tag='Ver, hablar y abrir. Así de sencillo.',small='Audio · Vídeo · Conectividad',label='TECNOLOGÍA PARA TU ENTRADA'}={}) {
@@ -109,7 +124,20 @@ export function consultation(ctx,{town=null,province=null,service=null}={}) {
       <p class="form-note">${hasWhatsApp?'Al continuar, el texto se comunica a WhatsApp para preparar la conversación. Revisa el mensaje y confirma el envío allí.':'Prepara un resumen que puedes copiar y guardar. Este formulario no envía datos.'} <a href="/privacidad/">Privacidad</a>.</p><noscript><p class="form-note">Para preparar el mensaje, activa JavaScript. También puedes utilizar los teléfonos de esta sección.</p></noscript><p class="form-status" data-form-status role="status" aria-live="polite"></p><pre class="consultation-output" data-consultation-output hidden></pre>
     </form></div></section>`;
 }
-export function nearbySection(town,nearby){return `<section class="section section--line"><div class="container">${sectionHead('También cerca de ti','Porteros y videoporteros<br>en municipios próximos.',`Consulta la información de otras localidades próximas a ${town.name}.`)}<div class="nearby-grid">${nearby.map(other=>`<a href="${townPath(other)}"><span>${e(other.name)}${other.provinceSlug!==town.provinceSlug?` <small>(${e(other.province)})</small>`:''}</span>${icon('diagonal')}</a>`).join('')}</div><p class="nearby-note">Selección por proximidad entre coordenadas municipales del IGN. La visita y el desplazamiento se concretan al consultar.</p></div></section>`;}
+export function nearbySection(town,nearby,legacy=[]){
+  const link = other => {
+    const km = distanceKm(town,other);
+    return `<a id="cobertura-${e(other.provinceSlug === town.provinceSlug ? other.slug : other.provinceSlug+'-'+other.slug)}" href="${townPath(other)}"><span>${e(other.name)}${other.provinceSlug!==town.provinceSlug?` <small>(${e(other.province)})</small>`:''}<small class="nearby-distance">${km<1?'Menos de 1':esNumber(Math.round(km))} km</small></span>${icon('diagonal')}</a>`;
+  };
+  const linked = new Set(nearby.map(other=>other.code));
+  const extra = legacy.filter(other=>!linked.has(other.code)).sort((a,b)=>distanceKm(town,a)-distanceKm(town,b));
+  return `<section class="section section--line" id="cercanos"><div class="container">
+    <h2>Porteros y videoporteros en municipios próximos a ${e(town.name)}</h2>
+    <div class="nearby-grid"${legacy.length && !extra.length?' id="cobertura"':''}>${nearby.map(link).join('')}</div>
+    ${extra.length?`<div class="nearby-more" id="cobertura"><h3>Más municipios de la zona</h3><div class="nearby-grid">${extra.map(link).join('')}</div></div>`:''}
+    <p class="nearby-note">Distancias en línea recta entre municipios. Para el desplazamiento del técnico, consulta los trayectos por carretera de cada ficha.</p>
+  </div></section>`;
+}
 export function pageLayout(ctx,page){
   const canonical=ctx.baseUrl?`${ctx.baseUrl}${page.path}`:'';const indexable=ctx.indexable&&!page.noindex;
   const graph=[];const id=ctx.baseUrl||'';
@@ -124,10 +152,4 @@ export function pageLayout(ctx,page){
   }
   const ogImage=`${id}${ctx.hero.image}`;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${e(page.title)}</title><meta name="description" content="${e(page.description)}"><meta name="robots" content="${indexable?'index,follow,max-image-preview:large':'noindex,follow'}">${canonical?`<link rel="canonical" href="${e(canonical)}">`:''}<meta name="theme-color" content="#f6f4ed"><meta property="og:type" content="${page.kind==='guide'?'article':'website'}"><meta property="og:title" content="${e(page.title)}"><meta property="og:description" content="${e(page.description)}">${canonical?`<meta property="og:url" content="${e(canonical)}"><meta property="og:image" content="${e(ogImage)}">`:''}<meta property="og:image:alt" content="${e(ctx.hero.alt)}"><meta property="og:image:width" content="${ctx.hero.width}"><meta property="og:image:height" content="${ctx.hero.height}"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="${e(ctx.config.name)}"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ctx.assetVersion}"><script src="/assets/site.js?v=${ctx.assetVersion}" defer></script>${graph.length?`<script type="application/ld+json">${jsonScript({'@context':'https://schema.org','@graph':graph})}</script>`:''}</head><body data-page="${e(page.kind||'page')}" data-place="${e(page.area||'')}">${header(ctx,page)}${breadcrumbs(page.breadcrumbs)}<main id="contenido">${page.body}</main>${footer(ctx,page)}</body></html>`;
-}
-
-export function coverageSection(ctx,town){
-  const members=(ctx.coverage?.groups.get(town.code)||[]).filter(t=>t.code!==town.code).sort((a,b)=>a.name.localeCompare(b.name,'es'));
-  if(!members.length)return '';
-  return `<section class="section section--sage" id="cobertura"><div class="container">${sectionHead('Servicio en los alrededores',`Porteros y videoporteros en ${e(town.name)} y municipios cercanos.`,`Esta página reúne la instalación y reparación de porteros automáticos, telefonillos y videoporteros en ${town.name} y las siguientes localidades. Indica tu municipio al consultar para confirmar disponibilidad y desplazamiento.`)}<ul class="coverage-town-links">${members.map(t=>`<li id="cobertura-${e(t.slug)}"><span>${e(t.name)}</span></li>`).join('')}</ul><p>En estas localidades puedes consultar averías de llamada, audio, imagen y abrepuertas; sustitución de telefonillos y renovación de placas y monitores para comunidades o viviendas. Para orientar la revisión necesitamos la localidad, el número de viviendas y, si es posible, una fotografía del equipo actual.</p><div class="actions">${textLink('Consultar mi instalación','#consulta')}${textLink('Consultar otra zona de la provincia',provincePath(town))}</div></div></section>`;
 }

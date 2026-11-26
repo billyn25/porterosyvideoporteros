@@ -384,3 +384,44 @@ details.locality-sources a{overflow-wrap:anywhere}
 .own-photo-feature figcaption{font-size:.8rem;line-height:1.6;margin-top:12px;color:var(--muted,#59656b)}
 .own-photo-feature h2{margin-top:12px}.own-photo-feature p{max-width:62ch}.own-photo-feature .actions{margin-top:24px}
 @media(max-width:700px){.own-photo-feature{grid-template-columns:1fr;gap:26px}.own-photo-feature figure{width:100%;max-width:440px;margin-inline:auto}.own-photo-feature img{max-height:450px}.own-photo-feature p{overflow-wrap:anywhere}}
+
+/* Desplazamientos y municipios próximos */
+.journey h2,.nearby-more h3{margin:0 0 18px}
+.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:0}
+.journey-route{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:var(--white)}
+.journey-route--primary{background:var(--sage);border-color:var(--muted)}
+.journey-route dt{font-weight:800;margin-bottom:6px}
+.journey-route dt small,.nearby-distance{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+.journey-route dd{margin:0}
+.journey-route dd span{padding-inline:3px}
+.journey .nearby-note a{text-decoration:underline;text-underline-offset:3px}
+.nearby-more{margin-top:24px}
+.nearby-grid a[id]{scroll-margin-top:110px}
+
+/* Contacto por zonas */
+.mobile-cta .mobile-contact-button{gap:12px;justify-content:center}
+.footer-dialog-link{margin-top:14px}
+.contact-dialog{position:fixed;inset:0;margin:auto;width:min(100% - 32px,530px);max-height:calc(100dvh - 36px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,5vw,32px);color:var(--dark);background:var(--white);box-shadow:0 22px 70px #15221e45;box-sizing:border-box}
+.contact-dialog::backdrop{background:#15221eb3}
+html:has(.contact-dialog[open]){overflow:hidden}
+.contact-dialog h2{font-size:clamp(1.45rem,5vw,2rem);line-height:1.15;margin:4px 44px 14px 0}
+.contact-dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--dark);font-size:1.65rem;cursor:pointer}
+.contact-dialog-note{margin:0 0 18px;padding:12px 14px;border-left:4px solid #187844;border-radius:4px;background:#e7f3e9;font-size:.88rem;line-height:1.55}
+.contact-dialog-note strong{display:block;color:#195b39}
+.contact-dialog-zones{display:grid;gap:12px}
+.contact-dialog-zone{padding:14px;border:1px solid var(--line);border-radius:8px}
+.contact-dialog-zone h3{font-size:.97rem;line-height:1.35;margin:0 0 10px}
+.contact-dialog-actions{display:flex;flex-wrap:wrap;gap:8px}
+.contact-dialog-actions .button,.contact-dialog-phone{display:inline-flex;flex:1 0 auto;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:8px 10px;font-size:.84rem;white-space:nowrap}
+.contact-dialog-phone{border:1px solid var(--line);border-radius:6px;font-weight:750}
+.contact-dialog-phone svg{width:16px;height:16px}
+
+/* Trabajos documentados */
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:22px 0 0}
+.work-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--white);scroll-margin-top:110px}
+.work-card img{display:block;width:100%;height:235px;object-fit:contain;background:var(--sage)}
+.work-copy{padding:18px}
+.work-copy h3{font-size:1.14rem;line-height:1.4;margin:0 0 9px}
+.work-copy p{font-size:.87rem;color:var(--muted);margin:0 0 12px}
+.work-copy .work-status{font-size:.75rem;font-weight:800}
+#trabajos .actions{margin-top:18px}

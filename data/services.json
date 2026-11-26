@@ -72,30 +72,38 @@
   {
     "id": "comunidades",
     "slug": "videoporteros-comunidades-vecinos",
-    "title": "Porteros y videoporteros para comunidades de vecinos",
-    "shortTitle": "Comunidades de vecinos",
-    "metaDescription": "Instalación y renovación de porteros y videoporteros para comunidades. Placas, telefonillos y monitores compatibles, con visitas coordinadas por vivienda.",
-    "eyebrow": "Coordinar todo el edificio",
-    "summary": "Renovación de placas, telefonillos y monitores con una propuesta comprensible para la comunidad. Estudiamos las entradas, la distribución de viviendas y cómo organizar el acceso a cada piso.",
+    "title": "Instalación y reparación de videoporteros en comunidades de vecinos",
+    "shortTitle": "Videoporteros en comunidades",
+    "metaDescription": "Instalación y reparación de porteros y videoporteros en comunidades. Revisamos fallos de audio, llamada e imagen, cableado y control de acceso.",
+    "eyebrow": "Portales y comunidades de propietarios",
+    "summary": "Reparamos averías que afectan a una vivienda, varios vecinos o todo el portal. También instalamos videoporteros, renovamos placas y monitores y añadimos lectores de llaves de proximidad.",
     "details": [
       {
-        "title": "Una propuesta por partidas",
-        "text": "Separamos equipos comunes, terminales de vivienda, cableado y trabajos adicionales. Así se puede comparar una reparación puntual con una renovación del sistema."
+        "title": "Reparación del portero comunitario",
+        "text": "Si varios vecinos no oyen al visitante, comprobad si desde la calle se oye a la vivienda y si el fallo ocurre en todos los pulsadores. Si el portal llama pero no abre, indicad si falla desde todos los pisos y en qué puerta. Con esos datos podemos orientar la revisión del grupo fónico, el abrepuertas, la alimentación o un tramo compartido. Si solo falla un piso, conviene identificar primero el terminal y su ramal."
       },
       {
-        "title": "Opciones para cada vecino",
-        "text": "Dentro de las posibilidades del sistema, estudiamos terminales de audio, monitores y versiones conectadas. La mezcla de equipos requiere confirmar compatibilidad y capacidad de alimentación."
+        "title": "Instalar un videoportero y aprovechar el cableado",
+        "text": "Antes de pasar de telefonillo a vídeo revisamos el estado y recorrido de los cables, la alimentación, las derivaciones y el hueco de la placa. Valoramos sistemas de dos hilos o IP según las entradas y viviendas, y comprobamos si pueden convivir terminales de audio y vídeo. Si algún vecino necesita manos libres, una llamada más fácil de identificar o atención desde el móvil, conviene indicarlo al escoger el equipo."
       },
       {
-        "title": "Puesta en servicio ordenada",
-        "text": "Preparamos la relación de pulsadores y viviendas, coordinamos las visitas y comprobamos la programación. El administrador recibe una descripción del alcance realizado."
+        "title": "Control de acceso con llaveros para el portal y el garaje",
+        "text": "Podemos estudiar un lector junto a la placa existente o integrado en la nueva instalación. Se define qué puertas abre, quién gestiona el alta de llaveros y cómo se da de baja una llave perdida. Si el portal y el garaje tienen cerraduras o sistemas distintos, se revisa cada acceso por separado."
+      },
+      {
+        "title": "Qué pedir en el presupuesto de la comunidad",
+        "text": "Pide que se indiquen las viviendas y locales con llamada, las placas y fuentes, la referencia y cantidad de terminales, el cableado que se conserva o cambia, los remates, el desplazamiento, las pruebas y los impuestos. Si hay una alternativa de reparación, conviene saber qué avería resuelve y qué piezas se mantienen."
+      },
+      {
+        "title": "Coordinar la intervención y probar cada vivienda",
+        "text": "El presidente o administrador puede centralizar el aviso y organizar las franjas de acceso a los pisos y los registros comunes. En la entrega se comprueban llamada, audio en ambos sentidos, imagen cuando corresponda y apertura desde las viviendas intervenidas. En edificios con varios accesos se comprueba cada entrada por separado."
       }
     ],
     "checks": [
-      "Relación de viviendas y locales",
-      "Portales y accesos secundarios",
-      "Estado de placa y alimentación",
-      "Persona que coordina las visitas"
+      "Municipio, número de viviendas y locales, portales y accesos secundarios",
+      "Qué función falla y si ocurre en un piso, una escalera o todo el edificio",
+      "Fotos de la placa exterior y de un monitor o telefonillo",
+      "Persona de contacto y funciones que queréis conservar o añadir"
     ],
     "faqIds": [
       "presupuesto-comunidad",

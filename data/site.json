@@ -6,6 +6,7 @@
   "contactAreas": [
     {
       "id": "centro",
+      "originCode": "28134",
       "label": "Madrid, Guadalajara y Toledo",
       "phone": "+34 614 78 99 45",
       "whatsapp": "+34 614 78 99 45",
@@ -13,6 +14,7 @@
     },
     {
       "id": "norte",
+      "originCode": "48020",
       "label": "Zona norte y Castilla y León",
       "phone": "+34 641 49 05 36",
       "whatsapp": "+34 641 49 05 36",

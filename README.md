@@ -1,6 +1,6 @@
 # Actualización de cobertura — noviembre de 2026
 
-La versión actual conserva **474 páginas municipales** que cubren **3.797 municipios**, con **3.323 redirecciones 301**. El total del sitio es de **523 páginas**, 520 indexables. Las cifras históricas de auditorías anteriores no describen esta versión. Consulta [el criterio y los resultados](docs/consolidacion-municipal.md) y [la asignación completa](docs/cobertura-municipal.csv).
+El directorio incluye una ficha por cada uno de los **3.797 municipios de 19 provincias**, con sus URL originales y los enlaces a municipios cercanos. Las fichas indican la distancia y la duración estimada en coche desde Bilbao y San Sebastián de los Reyes. El ruteo se genera con OSRM y datos de [OpenStreetMap](https://www.openstreetmap.org/copyright) y se guarda en `data/journeys.json` para que el despliegue funcione sin llamadas externas. La [consolidación municipal](docs/consolidacion-municipal.md) describe la versión de noviembre de 2026 anterior a la recuperación de las fichas.
 
 # Porteros y Videoporteros
 

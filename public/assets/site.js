@@ -18,6 +18,18 @@
   document.addEventListener('click', e => { if (!e.target.closest('.site-header')) closeMenu(); });
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
 
+  const contactDialog = document.querySelector('#contacto-tecnico');
+  if (typeof contactDialog?.showModal === 'function') {
+    document.querySelectorAll('[data-contact-dialog-open]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', contactDialog.id);
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        contactDialog.showModal();
+      });
+    });
+  }
+
   // La búsqueda se descarga al interactuar; los enlaces provinciales funcionan sin JS.
   let indexPromise;
   const loadIndex = () => {
